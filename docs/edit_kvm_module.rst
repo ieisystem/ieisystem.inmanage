@@ -2,33 +2,42 @@
 
 :orphan:
 
+.. |antsibull-internal-nbsp| unicode:: 0xA0
+    :trim:
+
+.. meta::
+  :antsibull-docs: 2.30.0
+
 .. Anchors
 
 .. _ansible_collections.ieisystem.inmanage.edit_kvm_module:
 
 .. Anchors: short name for ansible.builtin
 
-.. Anchors: aliases
-
-
-
 .. Title
 
-ieisystem.inmanage.edit_kvm -- Set KVM
-++++++++++++++++++++++++++++++++++++++
+ieisystem.inmanage.edit_kvm module -- Set KVM
++++++++++++++++++++++++++++++++++++++++++++++
 
 .. Collection note
 
 .. note::
-    This plugin is part of the `ieisystem.inmanage collection <https://galaxy.ansible.com/ieisystem/inmanage>`_.
+    This module is part of the `ieisystem.inmanage collection <https://galaxy.ansible.com/ui/repo/published/ieisystem/inmanage/>`_ (version 5.0.0).
 
-    To install it use: :code:`ansible-galaxy collection install ieisystem.inmanage`.
+    It is not included in ``ansible-core``.
+    To check whether it is installed, run :code:`ansible-galaxy collection list`.
+
+    To install it, use: :code:`ansible\-galaxy collection install ieisystem.inmanage`.
+    You need further requirements to be able to use this module,
+    see :ref:`Requirements <ansible_collections.ieisystem.inmanage.edit_kvm_module_requirements>` for details.
 
     To use it in a playbook, specify: :code:`ieisystem.inmanage.edit_kvm`.
 
 .. version_added
 
-.. versionadded:: 1.0.0 of ieisystem.inmanage
+.. rst-class:: ansible-version-added
+
+New in ieisystem.inmanage 1.0.0
 
 .. contents::
    :local:
@@ -50,12 +59,18 @@ Synopsis
 
 .. Requirements
 
+.. _ansible_collections.ieisystem.inmanage.edit_kvm_module_requirements:
+
 Requirements
 ------------
 The below requirements are needed on the host that executes this module.
 
-- Python 3.7+
-- inManage
+- Python 3.11+
+- inmanage\>=1.4.3
+
+
+
+
 
 
 .. Options
@@ -63,367 +78,839 @@ The below requirements are needed on the host that executes this module.
 Parameters
 ----------
 
-.. raw:: html
+.. tabularcolumns:: \X{1}{3}\X{2}{3}
 
-    <table  border=0 cellpadding=0 class="documentation-table">
-        <tr>
-            <th colspan="2">Parameter</th>
-            <th>Choices/<font color="blue">Defaults</font></th>
-                        <th width="100%">Comments</th>
-        </tr>
-                    <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-automatic_off"></div>
-                    <b>automatic_off</b>
-                    <a class="ansibleOptionLink" href="#parameter-automatic_off" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>enable</li>
-                                                                                                                                                                                                <li>disable</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Automatically OFF Server Monitor, When KVM Launches.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-client_type"></div>
-                    <b>client_type</b>
-                    <a class="ansibleOptionLink" href="#parameter-client_type" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>vnc</li>
-                                                                                                                                                                                                <li>viewer</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Client Type.</div>
-                                            <div>Only the M6 model supports this parameter.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-host"></div>
-                    <b>host</b>
-                    <a class="ansibleOptionLink" href="#parameter-host" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>Specifies the DNS host name or address for connecting to the remote device over the specified transport.  The value of host is used as the destination address for the transport.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-keyboard_language"></div>
-                    <b>keyboard_language</b>
-                    <a class="ansibleOptionLink" href="#parameter-keyboard_language" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>AD</li>
-                                                                                                                                                                                                <li>DA</li>
-                                                                                                                                                                                                <li>NL-BE</li>
-                                                                                                                                                                                                <li>NL-NL</li>
-                                                                                                                                                                                                <li>GB</li>
-                                                                                                                                                                                                <li>US</li>
-                                                                                                                                                                                                <li>FI</li>
-                                                                                                                                                                                                <li>FR-BE</li>
-                                                                                                                                                                                                <li>FR</li>
-                                                                                                                                                                                                <li>DE</li>
-                                                                                                                                                                                                <li>DE-CH</li>
-                                                                                                                                                                                                <li>IT</li>
-                                                                                                                                                                                                <li>JP</li>
-                                                                                                                                                                                                <li>ON</li>
-                                                                                                                                                                                                <li>PT</li>
-                                                                                                                                                                                                <li>EC</li>
-                                                                                                                                                                                                <li>SV</li>
-                                                                                                                                                                                                <li>TR_F</li>
-                                                                                                                                                                                                <li>TR_Q</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Select the Keyboard Language.</div>
-                                            <div>AD is Auto Detect, DA is Danish, NL-BE is Dutch Belgium, NL-NL is Dutch Netherland.</div>
-                                            <div>GB is English UK , US is English US, FI is Finnish, FR-BE is French Belgium, FR is French France.</div>
-                                            <div>DE is German Germany, DE-CH is German Switzerland, IT is Italian, JP is Japanese.</div>
-                                            <div>NO is Norwegian, PT is Portuguese, ES is Spanish, SV is Swedish, TR_F is Turkish F, TR_Q is Turkish Q.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-kvm_encryption"></div>
-                    <b>kvm_encryption</b>
-                    <a class="ansibleOptionLink" href="#parameter-kvm_encryption" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>enable</li>
-                                                                                                                                                                                                <li>disable</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Encrypt KVM packets.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-local_monitor_off"></div>
-                    <b>local_monitor_off</b>
-                    <a class="ansibleOptionLink" href="#parameter-local_monitor_off" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>enable</li>
-                                                                                                                                                                                                <li>disable</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Server Monitor OFF Feature Status.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-media_attach"></div>
-                    <b>media_attach</b>
-                    <a class="ansibleOptionLink" href="#parameter-media_attach" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>attach</li>
-                                                                                                                                                                                                <li>auto</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Two types of VM attach mode are available.</div>
-                                            <div>Attach is Immediately attaches Virtual Media to the server upon bootup.</div>
-                                            <div>Auto is Attaches Virtual Media to the server only when a virtual media session is started.</div>
-                                            <div>Only the M5 model supports this parameter.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-non_secure"></div>
-                    <b>non_secure</b>
-                    <a class="ansibleOptionLink" href="#parameter-non_secure" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>enable</li>
-                                                                                                                                                                                                <li>disable</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Enable/disable Non Secure Connection Type.</div>
-                                            <div>Only the M6 model supports this parameter.</div>
-                                            <div>Required when <em>client_type=vnc</em>.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-password"></div>
-                    <b>password</b>
-                    <a class="ansibleOptionLink" href="#parameter-password" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>Specifies the password to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable <code>ANSIBLE_NET_PASSWORD</code> will be used instead.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-provider"></div>
-                    <b>provider</b>
-                    <a class="ansibleOptionLink" href="#parameter-provider" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">dictionary</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>A dict object containing connection details.</div>
-                                                        </td>
-            </tr>
-                                        <tr>
-                                                    <td class="elbow-placeholder"></td>
-                                                <td colspan="1">
-                    <div class="ansibleOptionAnchor" id="parameter-provider/host"></div>
-                    <b>host</b>
-                    <a class="ansibleOptionLink" href="#parameter-provider/host" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>Specifies the DNS host name or address for connecting to the remote device over the specified transport.  The value of host is used as the destination address for the transport.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                    <td class="elbow-placeholder"></td>
-                                                <td colspan="1">
-                    <div class="ansibleOptionAnchor" id="parameter-provider/password"></div>
-                    <b>password</b>
-                    <a class="ansibleOptionLink" href="#parameter-provider/password" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>Specifies the password to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable <code>ANSIBLE_NET_PASSWORD</code> will be used instead.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                    <td class="elbow-placeholder"></td>
-                                                <td colspan="1">
-                    <div class="ansibleOptionAnchor" id="parameter-provider/username"></div>
-                    <b>username</b>
-                    <a class="ansibleOptionLink" href="#parameter-provider/username" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>Configures the username to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable <code>ANSIBLE_NET_USERNAME</code> will be used instead.</div>
-                                                        </td>
-            </tr>
-                    
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-retry_count"></div>
-                    <b>retry_count</b>
-                    <a class="ansibleOptionLink" href="#parameter-retry_count" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">integer</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>Number of times to be retried in case a KVM failure occurs.Retry count ranges from 1 to 20.</div>
-                                            <div>Only the M5 model supports this parameter.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-retry_time_interval"></div>
-                    <b>retry_time_interval</b>
-                    <a class="ansibleOptionLink" href="#parameter-retry_time_interval" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">integer</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>The Identification for retry time interval configuration (5-30) seconds.</div>
-                                            <div>Only the M5 model supports this parameter.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-ssh_vnc"></div>
-                    <b>ssh_vnc</b>
-                    <a class="ansibleOptionLink" href="#parameter-ssh_vnc" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>enable</li>
-                                                                                                                                                                                                <li>disable</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Enable/disable VNC over SSH in BMC.</div>
-                                            <div>Only the M6 model supports this parameter.</div>
-                                            <div>Required when <em>client_type=vnc</em>.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-stunnel_vnc"></div>
-                    <b>stunnel_vnc</b>
-                    <a class="ansibleOptionLink" href="#parameter-stunnel_vnc" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                            <ul style="margin: 0; padding: 0"><b>Choices:</b>
-                                                                                                                                                                <li>enable</li>
-                                                                                                                                                                                                <li>disable</li>
-                                                                                    </ul>
-                                                                            </td>
-                                                                <td>
-                                            <div>Enable/disable VNC over Stunnel in BMC.</div>
-                                            <div>Only the M6 model supports this parameter.</div>
-                                            <div>Required when <em>client_type=vnc</em>.</div>
-                                                        </td>
-            </tr>
-                                <tr>
-                                                                <td colspan="2">
-                    <div class="ansibleOptionAnchor" id="parameter-username"></div>
-                    <b>username</b>
-                    <a class="ansibleOptionLink" href="#parameter-username" title="Permalink to this option"></a>
-                    <div style="font-size: small">
-                        <span style="color: purple">string</span>
-                                                                    </div>
-                                                        </td>
-                                <td>
-                                                                                                                                                            </td>
-                                                                <td>
-                                            <div>Configures the username to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable <code>ANSIBLE_NET_USERNAME</code> will be used instead.</div>
-                                                        </td>
-            </tr>
-                        </table>
-    <br/>
+.. list-table::
+  :width: 100%
+  :widths: auto
+  :header-rows: 1
+  :class: longtable ansible-option-table
+
+  * - Parameter
+    - Comments
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-automatic_off"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-automatic_off:
+
+      .. rst-class:: ansible-option-title
+
+      **automatic_off**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-automatic_off" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Automatically OFF Server Monitor, When KVM Launches.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"enable"`
+      - :ansible-option-choices-entry:`"disable"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-client_type"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-client_type:
+
+      .. rst-class:: ansible-option-title
+
+      **client_type**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-client_type" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Client Type.
+
+      Only the M6 model supports this parameter.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"vnc"`
+      - :ansible-option-choices-entry:`"viewer"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-host"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-host:
+
+      .. rst-class:: ansible-option-title
+
+      **host**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-host" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Specifies the DNS host name or address for connecting to the remote device over the specified transport. The value of host is used as the destination address for the transport.
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-keyboard_language"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-keyboard_language:
+
+      .. rst-class:: ansible-option-title
+
+      **keyboard_language**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-keyboard_language" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Select the Keyboard Language.
+
+      AD is Auto Detect, DA is Danish, NL\-BE is Dutch Belgium, NL\-NL is Dutch Netherland.
+
+      GB is English UK , US is English US, FI is Finnish, FR\-BE is French Belgium, FR is French France.
+
+      DE is German Germany, DE\-CH is German Switzerland, IT is Italian, JP is Japanese.
+
+      NO is Norwegian, PT is Portuguese, ES is Spanish, SV is Swedish, TR\_F is Turkish F, TR\_Q is Turkish Q.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"AD"`
+      - :ansible-option-choices-entry:`"DA"`
+      - :ansible-option-choices-entry:`"NL\-BE"`
+      - :ansible-option-choices-entry:`"NL\-NL"`
+      - :ansible-option-choices-entry:`"GB"`
+      - :ansible-option-choices-entry:`"US"`
+      - :ansible-option-choices-entry:`"FI"`
+      - :ansible-option-choices-entry:`"FR\-BE"`
+      - :ansible-option-choices-entry:`"FR"`
+      - :ansible-option-choices-entry:`"DE"`
+      - :ansible-option-choices-entry:`"DE\-CH"`
+      - :ansible-option-choices-entry:`"IT"`
+      - :ansible-option-choices-entry:`"JP"`
+      - :ansible-option-choices-entry:`"ON"`
+      - :ansible-option-choices-entry:`"PT"`
+      - :ansible-option-choices-entry:`"EC"`
+      - :ansible-option-choices-entry:`"SV"`
+      - :ansible-option-choices-entry:`"TR\_F"`
+      - :ansible-option-choices-entry:`"TR\_Q"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-kvm_encryption"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-kvm_encryption:
+
+      .. rst-class:: ansible-option-title
+
+      **kvm_encryption**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-kvm_encryption" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Encrypt KVM packets.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"enable"`
+      - :ansible-option-choices-entry:`"disable"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-local_monitor_off"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-local_monitor_off:
+
+      .. rst-class:: ansible-option-title
+
+      **local_monitor_off**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-local_monitor_off" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Server Monitor OFF Feature Status.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"enable"`
+      - :ansible-option-choices-entry:`"disable"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-media_attach"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-media_attach:
+
+      .. rst-class:: ansible-option-title
+
+      **media_attach**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-media_attach" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Two types of VM attach mode are available.
+
+      Attach is Immediately attaches Virtual Media to the server upon bootup.
+
+      Auto is Attaches Virtual Media to the server only when a virtual media session is started.
+
+      Only the M5 model supports this parameter.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"attach"`
+      - :ansible-option-choices-entry:`"auto"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-non_secure"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-non_secure:
+
+      .. rst-class:: ansible-option-title
+
+      **non_secure**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-non_secure" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Enable/disable Non Secure Connection Type.
+
+      Only the M6 model supports this parameter.
+
+      Required when :emphasis:`client\_type=vnc`.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"enable"`
+      - :ansible-option-choices-entry:`"disable"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-password"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-password:
+
+      .. rst-class:: ansible-option-title
+
+      **password**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-password" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Specifies the password to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable :literal:`ANSIBLE\_NET\_PASSWORD` will be used instead.
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-provider"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-provider:
+
+      .. rst-class:: ansible-option-title
+
+      **provider**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-provider" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`dictionary`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      A dict object containing connection details.
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-indent"></div><div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-provider/host"></div>
+
+      .. raw:: latex
+
+        \hspace{0.02\textwidth}\begin{minipage}[t]{0.3\textwidth}
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-provider/host:
+
+      .. rst-class:: ansible-option-title
+
+      **host**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-provider/host" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+      .. raw:: latex
+
+        \end{minipage}
+
+    - .. raw:: html
+
+        <div class="ansible-option-indent-desc"></div><div class="ansible-option-cell">
+
+      Specifies the DNS host name or address for connecting to the remote device over the specified transport. The value of host is used as the destination address for the transport.
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-indent"></div><div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-provider/password"></div>
+
+      .. raw:: latex
+
+        \hspace{0.02\textwidth}\begin{minipage}[t]{0.3\textwidth}
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-provider/password:
+
+      .. rst-class:: ansible-option-title
+
+      **password**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-provider/password" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+      .. raw:: latex
+
+        \end{minipage}
+
+    - .. raw:: html
+
+        <div class="ansible-option-indent-desc"></div><div class="ansible-option-cell">
+
+      Specifies the password to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable :literal:`ANSIBLE\_NET\_PASSWORD` will be used instead.
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-indent"></div><div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-provider/username"></div>
+
+      .. raw:: latex
+
+        \hspace{0.02\textwidth}\begin{minipage}[t]{0.3\textwidth}
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-provider/username:
+
+      .. rst-class:: ansible-option-title
+
+      **username**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-provider/username" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+      .. raw:: latex
+
+        \end{minipage}
+
+    - .. raw:: html
+
+        <div class="ansible-option-indent-desc"></div><div class="ansible-option-cell">
+
+      Configures the username to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable :literal:`ANSIBLE\_NET\_USERNAME` will be used instead.
+
+
+      .. raw:: html
+
+        </div>
+
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-retry_count"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-retry_count:
+
+      .. rst-class:: ansible-option-title
+
+      **retry_count**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-retry_count" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`integer`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Number of times to be retried in case a KVM failure occurs.Retry count ranges from 1 to 20.
+
+      Only the M5 model supports this parameter.
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-retry_time_interval"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-retry_time_interval:
+
+      .. rst-class:: ansible-option-title
+
+      **retry_time_interval**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-retry_time_interval" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`integer`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      The Identification for retry time interval configuration (5\-30) seconds.
+
+      Only the M5 model supports this parameter.
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-ssh_vnc"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-ssh_vnc:
+
+      .. rst-class:: ansible-option-title
+
+      **ssh_vnc**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-ssh_vnc" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Enable/disable VNC over SSH in BMC.
+
+      Only the M6 model supports this parameter.
+
+      Required when :emphasis:`client\_type=vnc`.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"enable"`
+      - :ansible-option-choices-entry:`"disable"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-stunnel_vnc"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-stunnel_vnc:
+
+      .. rst-class:: ansible-option-title
+
+      **stunnel_vnc**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-stunnel_vnc" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Enable/disable VNC over Stunnel in BMC.
+
+      Only the M6 model supports this parameter.
+
+      Required when :emphasis:`client\_type=vnc`.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-choices:`Choices:`
+
+      - :ansible-option-choices-entry:`"enable"`
+      - :ansible-option-choices-entry:`"disable"`
+
+
+      .. raw:: html
+
+        </div>
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="parameter-username"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__parameter-username:
+
+      .. rst-class:: ansible-option-title
+
+      **username**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#parameter-username" title="Permalink to this option"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Configures the username to use to authenticate the connection to the remote device. If the value is not specified in the task, the value of environment variable :literal:`ANSIBLE\_NET\_USERNAME` will be used instead.
+
+
+      .. raw:: html
+
+        </div>
+
+
+.. Attributes
+
+
+Attributes
+----------
+
+.. tabularcolumns:: \X{2}{10}\X{3}{10}\X{5}{10}
+
+.. list-table::
+  :width: 100%
+  :widths: auto
+  :header-rows: 1
+  :class: longtable ansible-option-table
+
+  * - Attribute
+    - Support
+    - Description
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="attribute-check_mode"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__attribute-check_mode:
+
+      .. rst-class:: ansible-option-title
+
+      **check_mode**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#attribute-check_mode" title="Permalink to this attribute"></a>
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      :ansible-attribute-support-label:`Support: \ `\ :ansible-attribute-support-none:`none`
+
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Does not support check\_mode.
+
+
+      .. raw:: html
+
+        </div>
+
+
 
 .. Notes
 
-Notes
------
-
-.. note::
-   - Does not support ``check_mode``.
 
 .. Seealso
 
@@ -435,7 +922,6 @@ Examples
 
 .. code-block:: yaml+jinja
 
-    
     - name: KVM test
       hosts: inmanage
       connection: local
@@ -461,7 +947,6 @@ Examples
 
 
 
-
 .. Facts
 
 
@@ -471,61 +956,137 @@ Return Values
 -------------
 Common return values are documented :ref:`here <common_return_values>`, the following are the fields unique to this module:
 
-.. raw:: html
+.. tabularcolumns:: \X{1}{3}\X{2}{3}
 
-    <table border=0 cellpadding=0 class="documentation-table">
-        <tr>
-            <th colspan="1">Key</th>
-            <th>Returned</th>
-            <th width="100%">Description</th>
-        </tr>
-                    <tr>
-                                <td colspan="1">
-                    <div class="ansibleOptionAnchor" id="return-changed"></div>
-                    <b>changed</b>
-                    <a class="ansibleOptionLink" href="#return-changed" title="Permalink to this return value"></a>
-                    <div style="font-size: small">
-                      <span style="color: purple">boolean</span>
-                                          </div>
-                                    </td>
-                <td>always</td>
-                <td>
-                                            <div>Check to see if a change was made on the device.</div>
-                                        <br/>
-                                    </td>
-            </tr>
-                                <tr>
-                                <td colspan="1">
-                    <div class="ansibleOptionAnchor" id="return-message"></div>
-                    <b>message</b>
-                    <a class="ansibleOptionLink" href="#return-message" title="Permalink to this return value"></a>
-                    <div style="font-size: small">
-                      <span style="color: purple">raw</span>
-                                          </div>
-                                    </td>
-                <td>always</td>
-                <td>
-                                            <div>Messages returned after module execution (string or list of strings).</div>
-                                        <br/>
-                                    </td>
-            </tr>
-                                <tr>
-                                <td colspan="1">
-                    <div class="ansibleOptionAnchor" id="return-state"></div>
-                    <b>state</b>
-                    <a class="ansibleOptionLink" href="#return-state" title="Permalink to this return value"></a>
-                    <div style="font-size: small">
-                      <span style="color: purple">string</span>
-                                          </div>
-                                    </td>
-                <td>always</td>
-                <td>
-                                            <div>Status after module execution.</div>
-                                        <br/>
-                                    </td>
-            </tr>
-                        </table>
-    <br/><br/>
+.. list-table::
+  :width: 100%
+  :widths: auto
+  :header-rows: 1
+  :class: longtable ansible-option-table
+
+  * - Key
+    - Description
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="return-changed"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__return-changed:
+
+      .. rst-class:: ansible-option-title
+
+      **changed**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#return-changed" title="Permalink to this return value"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`boolean`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Check to see if a change was made on the device.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-returned-bold:`Returned:` always
+
+
+      .. raw:: html
+
+        </div>
+
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="return-message"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__return-message:
+
+      .. rst-class:: ansible-option-title
+
+      **message**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#return-message" title="Permalink to this return value"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`any`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Messages returned after module execution (string or list of strings).
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-returned-bold:`Returned:` always
+
+
+      .. raw:: html
+
+        </div>
+
+
+  * - .. raw:: html
+
+        <div class="ansible-option-cell">
+        <div class="ansibleOptionAnchor" id="return-state"></div>
+
+      .. _ansible_collections.ieisystem.inmanage.edit_kvm_module__return-state:
+
+      .. rst-class:: ansible-option-title
+
+      **state**
+
+      .. raw:: html
+
+        <a class="ansibleOptionLink" href="#return-state" title="Permalink to this return value"></a>
+
+      .. ansible-option-type-line::
+
+        :ansible-option-type:`string`
+
+      .. raw:: html
+
+        </div>
+
+    - .. raw:: html
+
+        <div class="ansible-option-cell">
+
+      Status after module execution.
+
+
+      .. rst-class:: ansible-option-line
+
+      :ansible-option-returned-bold:`Returned:` always
+
+
+      .. raw:: html
+
+        </div>
+
+
 
 ..  Status (Presently only deprecated)
 
@@ -538,6 +1099,19 @@ Authors
 - WangBaoshan (@ieisystem)
 
 
+.. Extra links
+
+Collection links
+~~~~~~~~~~~~~~~~
+
+.. ansible-links::
+
+  - title: "Issue Tracker"
+    url: "https://github.com/ieisystem/ieisystem.inmanage/issues"
+    external: true
+  - title: "Repository (Sources)"
+    url: "https://github.com/ieisystem/ieisystem.inmanage"
+    external: true
+
 
 .. Parsing errors
-
