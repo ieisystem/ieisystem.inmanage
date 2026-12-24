@@ -17,8 +17,10 @@ author:
 short_description: Get adapter information
 description:
    - Get adapter information on ieisystem Server.
-notes:
-   - Supports C(check_mode).
+attributes:
+  check_mode:
+    description: Supports check_mode.
+    support: full
 options: {}
 extends_documentation_fragment:
     - ieisystem.inmanage.inmanage
@@ -44,9 +46,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always
@@ -84,7 +86,7 @@ class Adapter(object):
             nic = nic_result['Message'][0]
             sysadapter_len = nic.get('Maximum', 0)
             idx = 0
-            sortedRes = dict()
+            sortedRes = dict(nic_result)
             if sysadapter_len > 0:
                 nic = nic.get('NIC', [])
                 List = []
@@ -97,7 +99,11 @@ class Adapter(object):
                 sortedRes["Message"] = List
             else:
                 sortedRes["State"] = "Failure"
-                sortedRes["Message"] = "cannot get information"
+                sortedRes["Message"] = ["cannot get information"]
+                sortedRes["failed"] = True
+                sortedRes["msg"] = "cannot get information"
+            sortedRes["state"] = sortedRes["State"]
+            sortedRes["message"] = sortedRes["Message"]
             self.module.exit_json(**sortedRes)
         else:
             self.module.exit_json(**self.results)

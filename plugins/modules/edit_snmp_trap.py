@@ -17,8 +17,10 @@ author:
 short_description: Set snmp trap
 description:
    - Set snmp trap on ieisystem Server.
-notes:
-   - Does not support C(check_mode).
+attributes:
+  check_mode:
+    description: Does not support check_mode.
+    support: none
 options:
     version:
         description:
@@ -60,6 +62,7 @@ options:
             - The password is a string of 8 to 16 alphanumeric characters.
             - Required when I(auth_protocol) is either C(SHA) or C(MD5).
         type: str
+        secret: true
     priv_protocol:
         description:
             - Choose the privacy protocol for the V3 trap.
@@ -71,6 +74,7 @@ options:
             - The password is a string of 8 to 16 alphanumeric characters.
             - Required when I(priv_protocol) is either C(DES) or C(AES).
         type: str
+        secret: true
     system_name:
         description:
             - Set the system name, can be NULL.
@@ -143,9 +147,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always

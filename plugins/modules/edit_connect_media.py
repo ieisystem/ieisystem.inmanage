@@ -17,8 +17,10 @@ author:
 short_description: Start/Stop virtual media Image
 description:
    - Start/Stop virtual media Image on ieisystem Server.
-notes:
-   - Does not support C(check_mode).
+attributes:
+  check_mode:
+    description: Does not support check_mode.
+    support: none
 options:
     image_type:
         description:
@@ -65,9 +67,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always

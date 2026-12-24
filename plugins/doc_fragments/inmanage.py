@@ -54,6 +54,6 @@ options:
         value of environment variable C(ANSIBLE_NET_PASSWORD) will be used instead.
     type: str
 requirements:
-  - Python 3.7+
-  - inManage
+  - Python 3.11+
+  - inmanage>=1.4.3
 '''

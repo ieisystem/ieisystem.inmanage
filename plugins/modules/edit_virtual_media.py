@@ -17,8 +17,10 @@ author:
 short_description: Set virtual media
 description:
    - Set virtual media on ieisystem Server.
-notes:
-   - Does not support C(check_mode).
+attributes:
+  check_mode:
+    description: Does not support check_mode.
+    support: none
 options:
     local_media_support:
         description:
@@ -76,6 +78,7 @@ options:
             - Remote Password.
             - Required when I(remote_share_type=cifs).
         type: str
+        secret: true
 extends_documentation_fragment:
     - ieisystem.inmanage.inmanage
 '''
@@ -113,9 +116,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always

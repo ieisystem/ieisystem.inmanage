@@ -18,8 +18,10 @@ short_description: Set SMTP information
 description:
    - Set SMTP information on ieisystem Server.
    - Only the M5 models support this feature.
-notes:
-   - Does not support C(check_mode).
+attributes:
+  check_mode:
+    description: Does not support check_mode.
+    support: none
 options:
     interface:
         description:
@@ -63,6 +65,7 @@ options:
             - Primary SMTP server Password, length be 4 to 64 bits, cannot contain ' '(space).
             - Required when I(primary_auth=enable).
         type: str
+        secret: true
     secondary_status:
         description:
             - Secondary SMTP Support.
@@ -95,6 +98,7 @@ options:
             - Secondary SMTP server Password, length be 4 to 64 bits, cannot contain ' '(space).
             - Required when I(secondary_auth=enable).
         type: str
+        secret: true
 extends_documentation_fragment:
     - ieisystem.inmanage.inmanage
 '''
@@ -138,9 +142,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always

@@ -535,12 +535,12 @@ Common return values are documented :ref:`here <common_return_values>`, the foll
                     <b>message</b>
                     <a class="ansibleOptionLink" href="#return-message" title="Permalink to this return value"></a>
                     <div style="font-size: small">
-                      <span style="color: purple">string</span>
+                      <span style="color: purple">raw</span>
                                           </div>
                                     </td>
                 <td>always</td>
                 <td>
-                                            <div>Messages returned after module execution.</div>
+                                            <div>Messages returned after module execution (string or list of strings).</div>
                                         <br/>
                                     </td>
             </tr>

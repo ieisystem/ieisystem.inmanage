@@ -93,7 +93,7 @@ Modules
 * :ref:`generate_ssl <ansible_collections.ieisystem.inmanage.generate_ssl_module>` -- Generate SSL certificate
 * :ref:`gpu_info <ansible_collections.ieisystem.inmanage.gpu_info_module>` -- Get GPU information
 * :ref:`hard_disk_info <ansible_collections.ieisystem.inmanage.hard_disk_info_module>` -- Get hard disk information
-* :ref:`hba_info <ansible_collections.ieisystem.inmanage.hba_info_module>` -- Get CPU information
+* :ref:`hba_info <ansible_collections.ieisystem.inmanage.hba_info_module>` -- Get HBA information
 * :ref:`kvm_info <ansible_collections.ieisystem.inmanage.kvm_info_module>` -- Get KVM information
 * :ref:`ldap_group <ansible_collections.ieisystem.inmanage.ldap_group_module>` -- Manage ldap group information
 * :ref:`ldap_group_info <ansible_collections.ieisystem.inmanage.ldap_group_info_module>` -- Get ldap group information
