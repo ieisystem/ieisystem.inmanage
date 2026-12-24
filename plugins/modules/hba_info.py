@@ -14,11 +14,13 @@ module: hba_info
 version_added: "1.0.0"
 author:
     - WangBaoshan (@ieisystem)
-short_description: Get CPU information
+short_description: Get HBA information
 description:
    - Get HBA information on ieisystem Server.
-notes:
-   - Supports C(check_mode).
+attributes:
+  check_mode:
+    description: Supports check_mode.
+    support: full
 options: {}
 extends_documentation_fragment:
     - ieisystem.inmanage.inmanage
@@ -44,9 +46,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always

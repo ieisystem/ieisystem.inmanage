@@ -17,8 +17,10 @@ author:
 short_description: Get BMC system log information
 description:
    - Get BMC system log information on ieisystem Server.
-notes:
-   - Supports C(check_mode).
+attributes:
+  check_mode:
+    description: Supports check_mode.
+    support: full
 options:
     level:
         description:
@@ -74,9 +76,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always

@@ -5,17 +5,12 @@ from __future__ import (absolute_import, division, print_function)
 
 __metaclass__ = type
 
-import sys
 try:
     import inmanage
     inmanage_msg = ''
     inmanage_temp = True
 except ImportError as e:
-    if sys.version_info.major == 2:
-        exc_type, exc_value, exc_traceback = sys.exc_info()
-        inmanage_msg = str(exc_value)
-    else:
-        inmanage_msg = e.msg
+    inmanage_msg = str(e)
     inmanage_temp = False
 from ansible.module_utils.basic import env_fallback
 
@@ -29,8 +24,8 @@ inmanage_argument_spec = {
 }
 inmanage_top_spec = {
     'host': dict(type='str'),
-    'username': dict(type='str'),
-    'password': dict(type='str', no_log=True),
+    'username': dict(type='str', fallback=(env_fallback, ['ANSIBLE_NET_USERNAME'])),
+    'password': dict(type='str', fallback=(env_fallback, ['ANSIBLE_NET_PASSWORD']), no_log=True),
 }
 inmanage_argument_spec.update(inmanage_top_spec)
 
@@ -55,6 +50,20 @@ def get_connection(module):
     # else:
     dict_param = module.params
     if not inmanage_temp:
-        module.fail_json(msg='inmanage_sdk must be installed to use this module.' + inmanage_msg)
+        module.fail_json(msg='Failed to import inmanage SDK: ' + inmanage_msg +
+                         '. Please install inmanage and its dependencies (for example: pip install "inmanage>=1.4.3").')
     result = inmanage.main(dict_param)
+    # The SDK returns capitalized keys 'State'/'Message', while RETURN documents
+    # lowercase 'state'/'message'. Expose both for backward compatibility.
+    if isinstance(result, dict):
+        if 'State' in result:
+            result['state'] = result['State']
+            if result['State'] != 'Success':
+                result['failed'] = True
+        if 'Message' in result:
+            result['message'] = result['Message']
+            if result.get('failed') and 'msg' not in result:
+                message = result['Message']
+                result['msg'] = ('; '.join(str(m) for m in message)
+                                 if isinstance(message, (list, tuple)) else str(message))
     return result

@@ -6,23 +6,23 @@ This repo contains the `ieisystem.inmanage` Ansible Collection. Collections are 
 
 ## Tested with Ansible
 
-Tested with the current Ansible 2.10 releases and the current development version of Ansible. Ansible versions before 2.10 are not supported.
+Tested with Ansible 2.18 through 2.21 and the current development version of Ansible. Ansible versions before 2.18 are not supported.
 
 ## External requirements
 
 Circumstance instruction:
-Ansible module is suitable for ansible version 2.10
+Ansible module is suitable for ansible version 2.18 or later
 
 Main steps:
 
-* Install Ansible 2.10
+* Install Ansible 2.18 or later
 * Install inManage: pip install inManage
 <!--- A step-by-step reproduction of the problem is helpful if there is no related issue -->
 Thes modules require the following to be installed on the control node:
 
-* Python 3.7 or later
-* [Ansible](http://www.ansible.com) 2.10 or later
-* [ieisystem support] [inManage](https://github.com/ieisystem/inManage) 1.2.0 or later
+* Python 3.11 or later
+* [Ansible](http://www.ansible.com) 2.18 or later
+* [ieisystem support] [inManage](https://github.com/ieisystem/inManage) 1.4.3 or later
 
 ## Included content
 

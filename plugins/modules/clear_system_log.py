@@ -17,8 +17,10 @@ author:
 short_description: Clear BMC system log
 description:
    - Clear BMC system log on ieisystem Server.
-notes:
-   - Does not support C(check_mode).
+attributes:
+  check_mode:
+    description: Does not support check_mode.
+    support: none
 options:
     level:
         description:
@@ -56,9 +58,9 @@ EXAMPLES = '''
 
 RETURN = '''
 message:
-    description: Messages returned after module execution.
+    description: Messages returned after module execution (string or list of strings).
     returned: always
-    type: str
+    type: raw
 state:
     description: Status after module execution.
     returned: always
