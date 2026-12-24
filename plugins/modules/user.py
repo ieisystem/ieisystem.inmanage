@@ -40,7 +40,6 @@ options:
         description:
             - User password.
         type: str
-        secret: true
     role_id:
         description:
             - User group.

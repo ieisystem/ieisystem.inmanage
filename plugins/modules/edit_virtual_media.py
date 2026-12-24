@@ -78,7 +78,6 @@ options:
             - Remote Password.
             - Required when I(remote_share_type=cifs).
         type: str
-        secret: true
 extends_documentation_fragment:
     - ieisystem.inmanage.inmanage
 '''

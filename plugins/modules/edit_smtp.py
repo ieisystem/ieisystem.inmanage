@@ -65,7 +65,6 @@ options:
             - Primary SMTP server Password, length be 4 to 64 bits, cannot contain ' '(space).
             - Required when I(primary_auth=enable).
         type: str
-        secret: true
     secondary_status:
         description:
             - Secondary SMTP Support.
@@ -98,7 +97,6 @@ options:
             - Secondary SMTP server Password, length be 4 to 64 bits, cannot contain ' '(space).
             - Required when I(secondary_auth=enable).
         type: str
-        secret: true
 extends_documentation_fragment:
     - ieisystem.inmanage.inmanage
 '''

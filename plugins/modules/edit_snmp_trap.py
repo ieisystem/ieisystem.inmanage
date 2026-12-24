@@ -62,7 +62,6 @@ options:
             - The password is a string of 8 to 16 alphanumeric characters.
             - Required when I(auth_protocol) is either C(SHA) or C(MD5).
         type: str
-        secret: true
     priv_protocol:
         description:
             - Choose the privacy protocol for the V3 trap.
@@ -74,7 +73,6 @@ options:
             - The password is a string of 8 to 16 alphanumeric characters.
             - Required when I(priv_protocol) is either C(DES) or C(AES).
         type: str
-        secret: true
     system_name:
         description:
             - Set the system name, can be NULL.

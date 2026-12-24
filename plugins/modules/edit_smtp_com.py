@@ -61,7 +61,6 @@ options:
             - SMTP server Password, length be 4 to 64 bits, cannot contain ' '(space).
             - Required when I(server_auth=enable).
         type: str
-        secret: true
     ssl_tls_enable:
         description:
             - SMTP SSLTLS Enable.
