@@ -4,6 +4,31 @@ ieisystem.inmanage Release Notes
 
 .. contents:: Topics
 
+v5.0.0
+======
+
+Minor Changes
+-------------
+
+- Add env_fallback for ANSIBLE_NET_USERNAME and ANSIBLE_NET_PASSWORD in inmanage_argument_spec and improve the inmanage SDK import error message.
+- Edit ansible 21 version tests to our CI test scripts.  (https://github.com/ieisystem/ieisystem.inmanage/pull/35).
+- Edit ansible devel version tests to our CI test scripts.  (https://github.com/ieisystem/ieisystem.inmanage/pull/34).
+- Migrate check_mode documentation from notes to attributes.check_mode across all modules, and regenerate the module RST documentation (including fixing the hba_info description in docs/index.rst).
+- Modify the contact email addresses in the README.md and galaxy.yml files. (https://github.com/ieisystem/ieisystem.inmanage/pull/33).
+
+Breaking Changes / Porting Guide
+--------------------------------
+
+- Change the collection license in galaxy.yml to GPL-3.0-or-later and remove the mutually exclusive license_file key.
+- Raise minimum supported versions to Ansible 2.18 or later, Python 3.11 or later and inManage 1.4.3 or later; update meta/runtime.yml (requires_ansible >=2.18), requirements.txt, README.md and the inmanage doc fragment accordingly.
+
+Bugfixes
+--------
+
+- Add secret: true to password options in module documentation (edit_smtp, edit_smtp_com, edit_snmp, edit_snmp_trap, edit_virtual_media and user) so Ansible redacts them in logs.
+- Fix RETURN.message type to raw in all modules to reflect that the message can be a string or a list of strings.
+- Fix adapter_info to preserve lowercase state/message aliases, return Message as a list and set failed/msg when information cannot be retrieved.
+- Fix get_connection in module_utils to expose lowercase state/message aliases and mark the result as failed with a msg when the SDK returns a State other than Success.
 
 v4.0.0
 ======
@@ -198,7 +223,7 @@ New Modules
 - fw_version_info - Get firmware version information
 - gpu_info - Get GPU information
 - hard_disk_info - Get hard disk information
-- hba_info - Get CPU information
+- hba_info - Get HBA information
 - kvm_info - Get KVM information
 - ldap_group - Manage ldap group information
 - ldap_group_info - Get ldap group information
